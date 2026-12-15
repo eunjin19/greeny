@@ -10,6 +10,16 @@
 // 5. Cloudinary(cloudinary.com) 가입(카드 등록 불필요) 후 Dashboard에서 Cloud name 확인,
 //    Settings → Upload → Upload presets → "Add upload preset" → Signing Mode를 "Unsigned"로 설정
 //    → 아래 CLOUDINARY_CLOUD_NAME / CLOUDINARY_UPLOAD_PRESET 값을 교체
+//
+// 보안 참고:
+// - firebaseConfig의 apiKey 등은 "비밀키"가 아니라 클라이언트 식별용 값이라 공개 저장소에 있어도
+//   그 자체로는 안전합니다(Google 공식 문서 기준). 실제 접근 제어는 firestore.rules + Firebase
+//   Authentication이 담당합니다. 다만 악용을 더 줄이려면 Google Cloud Console에서 이 API 키에
+//   HTTP 리퍼러 제한(허용 도메인: greeny-773d0.web.app, localhost)을 걸어두는 걸 권장합니다.
+// - CLOUDINARY_UPLOAD_PRESET은 unsigned(서명 없이 업로드 가능) 방식이라, 이 값을 아는 사람은
+//   누구나 해당 Cloudinary 계정으로 파일을 업로드할 수 있습니다. Cloudinary 대시보드의 해당
+//   업로드 프리셋 설정에서 "Allowed formats"를 이미지로 제한하고, 파일 크기 제한과 Moderation을
+//   켜두는 걸 권장합니다 (코드로는 제한할 수 없고 Cloudinary 콘솔에서 설정).
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCGBGsVej0wPJmkUIlQ7JV4IbBnDBp4d2o',
