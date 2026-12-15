@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1E7A3A" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GREENY" />
+<title>GREENY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- 헤더 (로고 + 검색바) -->
+  <header class="header">
+    <svg class="header-blob" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 180C30 90 90 30 180 20C170 110 120 170 30 180Z" fill="#CFE5D2"/><path d="M30 180L140 70" stroke="#B7D8BC" stroke-width="3" fill="none"/><path d="M70 150C60 110 70 80 100 60" stroke="#C3DFC8" stroke-width="2" fill="none"/></svg>
+    <div class="logo-row">
+      <span class="leaf"><svg viewBox="0 0 24 24" fill="none" stroke="#3DBA5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg></span>
+      <span class="logo-text">GREENY</span>
+      <span class="tagline">SAVE OUR EARTH</span>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <input type="text" id="searchInput" placeholder="가게·카페·음식점 이름 검색" autocomplete="off" readonly />
+      <span class="search-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A948E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </span>
+    </div>
+  </header>
+
+  <!-- 카테고리 칩 + 도움말 (지도 위) -->
+  <div class="category-row">
+    <button class="chip active" data-cat="가게">가게</button>
+    <button class="chip active" data-cat="카페">카페</button>
+    <button class="chip active" data-cat="음식점">음식점</button>
+  </div>
+  <button class="help-btn" id="helpBtn" aria-label="도움말">?</button>
+
+  <div class="help-tooltip" id="helpTooltip">
+    <h4>마커 색이 바뀌는 방법</h4>
+    <p>즐겨찾기한 장소에 일기를 쓸수록 마커가 연한 색에서 진한 색으로 바뀌어요.</p>
+    <div class="scale-track">
+      <div class="scale-bar"></div>
+      <div class="marker-scale">
+        <div class="scale-item"><span class="dot dot-0"></span>기본</div>
+        <div class="scale-item"><span class="dot dot-1"></span>1회</div>
+        <div class="scale-item"><span class="dot dot-2"></span>2~3회</div>
+        <div class="scale-item"><span class="dot dot-3"></span>4~5회</div>
+        <div class="scale-item"><span class="dot dot-4"></span>6회+</div>
+      </div>
+    </div>
+    <p class="help-sub">일기를 지우거나 즐겨찾기를 해제하면 색이 다시 되돌아가요.</p>
+  </div>
+
+  <!-- 지도 영역 -->
+  <div class="map-wrap">
+    <div id="map"></div>
+    <button class="locate-btn" id="locateBtn" aria-label="내 위치로 이동">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+  </div>
+
+  <!-- 검색 오버레이 -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-backdrop" id="overlayBackdrop"></div>
+    <div class="search-overlay-card">
+      <div class="search-overlay-bar">
+        <input type="text" id="overlayInput" placeholder="장소 검색" autocomplete="off" />
+        <button type="button" class="overlay-mic-btn" aria-label="음성 검색">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+        </button>
+        <span class="overlay-search-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </span>
+      </div>
+      <div class="quick-actions">
+        <button class="quick-chip" id="quickLocate">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          내 위치 확인
+        </button>
+        <button class="quick-chip" id="quickFavorites">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+          즐겨찾기 목록
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <button class="overlay-close" id="overlayClose">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      닫기
+    </button>
+  </div>
+
+  <!-- 마커 상세정보 바텀시트 -->
+  <div class="sheet-backdrop" id="sheetBackdrop">
+    <div class="bottom-sheet" id="placeSheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-top">
+        <div class="sheet-top-main">
+          <span class="cat-badge" id="sheetCatBadge"></span>
+          <h2 class="sheet-name" id="sheetName"></h2>
+        </div>
+        <button type="button" class="sheet-fav-btn" id="sheetFavBtn" aria-label="즐겨찾기" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA59E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>
+        </button>
+        <button class="sheet-close" id="sheetClose" aria-label="닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sheet-tags" id="sheetTags"></div>
+      <div class="sheet-row">
+        <span class="sheet-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        <div class="sheet-field">
+          <div class="sheet-label">상세 주소</div>
+          <div class="sheet-value" id="sheetAddress"></div>
+        </div>
+        <button class="sheet-action" id="copyAddrBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+          주소 복사
+        </button>
+      </div>
+      <div class="sheet-row">
+        <span class="sheet-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <div class="sheet-field">
+          <div class="sheet-label">전화번호</div>
+          <div class="sheet-value" id="sheetTel"></div>
+        </div>
+      </div>
+      <button class="directions-btn" id="directionsBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-6 2 2-6 6-2z" stroke-linejoin="round" stroke-width="1.3"/></svg>
+        길찾기
+      </button>
+      <p class="sheet-note">정보가 없는 항목은 '정보 없음'으로 표시돼요.</p>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 하단바 -->
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button class="nav-item" data-nav="diary">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg></span>
+      <span>일기장</span>
+    </button>
+    <button class="nav-item active" data-nav="home">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+      <span>홈</span>
+    </button>
+    <button class="nav-item" data-nav="my">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>MY</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=1"></script>
+<script src="store.js?v=13"></script>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=b5e3ba2a85669337d9d1688f146b1157&autoload=false&libraries=services"></script>
+<script src="script.js?v=14"></script>
+</body>
+</html>

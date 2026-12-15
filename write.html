@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1E7A3A" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GREENY" />
+<title>GREENY 일기 쓰기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=10" />
+<link rel="stylesheet" href="diary.css?v=11" />
+</head>
+<body>
+
+<div id="app">
+
+  <header class="diary-header compact">
+    <svg class="blob" viewBox="0 0 200 200" aria-hidden="true" style="top:-70px"><path d="M30 180C30 90 90 30 180 20C170 110 120 170 30 180Z" fill="#CFE5D2"/><path d="M30 180L140 70" stroke="#B7D8BC" stroke-width="3" fill="none"/><path d="M70 150C60 110 70 80 100 60" stroke="#C3DFC8" stroke-width="2" fill="none"/></svg>
+    <div class="diary-header-nav">
+      <span class="diary-brand-sub">GREENY</span>
+      <button class="diary-icon-btn" id="closeBtn" aria-label="닫기">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <h1 id="writeTitle">일기 쓰기</h1>
+  </header>
+
+  <div class="diary-body write-body">
+    <div class="field-block">
+      <label class="field-block-label">사진(선택)<span class="hint">1장 · jpg, png · 10MB 이하</span></label>
+      <button type="button" class="photo-picker" id="photoPicker">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E7A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        사진 추가
+      </button>
+      <input type="file" id="photoInput" accept="image/png,image/jpeg" style="display:none" />
+    </div>
+
+    <div class="field-block">
+      <label class="field-block-label" for="contentInput">내용
+        <button type="button" class="clear-link" id="clearContentBtn">삭제</button>
+      </label>
+      <div class="content-box">
+        <textarea id="contentInput" rows="2" maxlength="100"></textarea>
+        <p class="counter"><span id="contentCount">0</span>/100</p>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <label class="field-block-label">장소<span class="hint">필수</span></label>
+      <div class="place-search-box" id="placeSearchBox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6660" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" id="placeInput" placeholder="장소 이름 검색" autocomplete="off" style="flex:1;border:0;outline:0;background:transparent;font-family:var(--font);font-size:14px;color:var(--text-900);" />
+      </div>
+      <div class="place-search-results" id="placeResults"></div>
+      <div class="place-selected" id="placeSelected" style="display:none">
+        <span class="visited-icon" id="placeSelectedIcon"></span>
+        <div class="place-selected-info">
+          <p class="name" id="placeSelectedName"></p>
+          <p class="meta" id="placeSelectedMeta"></p>
+        </div>
+        <button type="button" class="place-change-link" id="placeChangeBtn">변경</button>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <label class="field-block-label">실천한 친환경 태그<span class="hint">여러 개 선택 가능</span></label>
+      <div class="tag-check-row" id="tagCheckRow"></div>
+    </div>
+
+    <button type="button" class="save-btn" id="saveBtn">저장</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button class="nav-item active" data-nav="diary">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg></span>
+      <span>일기장</span>
+    </button>
+    <button class="nav-item" data-nav="home">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+      <span>홈</span>
+    </button>
+    <button class="nav-item" data-nav="my">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>MY</span>
+    </button>
+  </nav>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=1"></script>
+<script src="store.js?v=13"></script>
+<script src="write.js?v=7"></script>
+</body>
+</html>

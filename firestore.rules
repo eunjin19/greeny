@@ -1,0 +1,42 @@
+// GREENY Firestore 보안 규칙
+// Firebase 콘솔 > Firestore Database > 규칙 탭에 이 내용을 그대로 붙여넣고 "게시"하세요.
+// 원칙: 로그인한 사용자는 자기 자신의 데이터만 읽고 쓸 수 있습니다.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // users/{uid} — 본인 문서만 읽기/쓰기 가능
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update, delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // favorites/{uid_placeId} — 문서 id가 "{uid}__{placeId}" 형식이고, userId 필드가 본인 uid일 때만 허용
+    // (resource == null 분기: 즐겨찾기 여부를 문서 get()으로 확인하는 클라이언트 코드 때문에 필요합니다.
+    //  문서가 아직 없을 때 resource는 null이 되는데, 이 경우를 허용하지 않으면 "없음"을 확인하는
+    //  정상적인 조회조차 거부돼서 isFavorite() 호출이 전부 실패합니다.)
+    match /favorites/{favId} {
+      allow read: if request.auth != null &&
+        (resource == null || request.auth.uid == resource.data.userId);
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    // diaries/{diaryId} — userId 필드가 본인 uid일 때만 허용
+    match /diaries/{diaryId} {
+      allow read: if request.auth != null &&
+        (resource == null || request.auth.uid == resource.data.userId);
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      allow update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    // ageStats/{연령대} — 연령대 대시보드/AI 추천용 집계(개인정보 없이 카테고리별 방문 수 합계만 저장).
+    // 로그인한 사용자라면 누구나 읽고, 자기 일기 작성/삭제 시 집계에 반영할 수 있도록 씁니다.
+    match /ageStats/{age} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}

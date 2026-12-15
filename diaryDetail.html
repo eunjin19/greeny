@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#1E7A3A" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GREENY" />
+<title>GREENY 일기 상세</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=10" />
+<link rel="stylesheet" href="diary.css?v=11" />
+</head>
+<body>
+
+<div id="app">
+
+  <header class="diary-header compact">
+    <svg class="blob" viewBox="0 0 200 200" aria-hidden="true" style="top:-70px"><path d="M30 180C30 90 90 30 180 20C170 110 120 170 30 180Z" fill="#CFE5D2"/><path d="M30 180L140 70" stroke="#B7D8BC" stroke-width="3" fill="none"/><path d="M70 150C60 110 70 80 100 60" stroke="#C3DFC8" stroke-width="2" fill="none"/></svg>
+    <div class="diary-header-nav">
+      <div class="diary-nav-left">
+        <button class="diary-icon-btn" id="backBtn" aria-label="뒤로">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <span class="diary-brand-sub">GREENY</span>
+      </div>
+    </div>
+    <h1>일기 상세</h1>
+  </header>
+
+  <div class="diary-body detail-body">
+    <div class="detail-photo" id="detailPhoto">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E7A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19l8-8"/></svg>사진
+    </div>
+    <div class="detail-place-row">
+      <span class="visited-icon" id="placeIcon"></span>
+      <div>
+        <p class="place-name" id="placeName"></p>
+        <p class="place-meta" id="placeMeta"></p>
+      </div>
+    </div>
+    <p class="detail-content" id="detailContent"></p>
+    <div id="tagSection">
+      <p class="detail-tag-title">실천한 친환경 태그</p>
+      <div class="detail-tags" id="detailTags"></div>
+    </div>
+    <p class="detail-meta" id="detailMeta"></p>
+    <div class="detail-actions">
+      <button type="button" class="edit-btn" id="editBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E3B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+        수정
+      </button>
+      <button type="button" class="delete-btn" id="deleteBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C62828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+        삭제
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <button class="nav-item active" data-nav="diary">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/></svg></span>
+      <span>일기장</span>
+    </button>
+    <button class="nav-item" data-nav="home">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></span>
+      <span>홈</span>
+    </button>
+    <button class="nav-item" data-nav="my">
+      <span class="nav-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+      <span>MY</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=1"></script>
+<script src="store.js?v=13"></script>
+<script src="diaryDetail.js?v=4"></script>
+</body>
+</html>
